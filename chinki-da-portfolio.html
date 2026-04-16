@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Chinki Choudhary — Data Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0e0e0e;
+  --ink2:#3a3a3a;
+  --ink3:#7a7a7a;
+  --ink4:#b0b0b0;
+  --paper:#fafaf7;
+  --paper2:#f3f2ee;
+  --paper3:#eceae3;
+  --teal:#007d6e;
+  --teal-light:#e0f2ef;
+  --teal-mid:#4caf9f;
+  --gold:#c9913d;
+  --gold-light:#fdf3e3;
+  --red:#c0392b;
+  --border:#e2e0d8;
+  --border2:#d0cec6;
+  --shadow:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05);
+  --shadow-hover:0 4px 20px rgba(0,0,0,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden;line-height:1.6}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:var(--teal-mid);border-radius:2px}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(250,250,247,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 2.5rem}
+.nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.nav-logo span{color:var(--teal)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.8rem;font-weight:500;color:var(--ink3);text-decoration:none;letter-spacing:.02em;transition:color .2s;padding:4px 0;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a.active{color:var(--teal);border-bottom-color:var(--teal)}
+.nav-cta{background:var(--teal);color:#fff;font-size:.75rem;font-weight:600;padding:.45rem 1.1rem;border-radius:2px;text-decoration:none;letter-spacing:.02em;transition:background .2s}
+.nav-cta:hover{background:#005f54}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1080px;margin:0 auto;padding:7rem 2.5rem 4rem;gap:5rem}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:.65rem;font-weight:500;letter-spacing:.15em;color:var(--teal);text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--teal)}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:.75rem}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(1rem,2vw,1.2rem);font-weight:500;font-style:italic;color:var(--ink2);margin-bottom:1.5rem}
+.hero-desc{font-size:.95rem;color:var(--ink2);line-height:1.85;max-width:460px;margin-bottom:2.25rem}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.25rem}
+.chip{font-family:'DM Mono',monospace;font-size:.62rem;font-weight:500;padding:5px 12px;border-radius:2px;letter-spacing:.04em;border:1px solid}
+.chip-teal{background:var(--teal-light);border-color:#b2ddd7;color:var(--teal)}
+.chip-gold{background:var(--gold-light);border-color:#f0d5a6;color:var(--gold)}
+.chip-ink{background:var(--paper2);border-color:var(--border2);color:var(--ink3)}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-fill{background:var(--teal);color:#fff;font-size:.85rem;font-weight:600;padding:.7rem 1.6rem;text-decoration:none;border-radius:2px;transition:all .2s;letter-spacing:.01em}
+.btn-fill:hover{background:#005f54;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--ink);font-size:.85rem;font-weight:500;padding:.7rem 1.6rem;text-decoration:none;border-radius:2px;border:1.5px solid var(--border2);transition:all .2s;letter-spacing:.01em}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+
+/* Hero right — stats panel */
+.hero-right{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.stat-tile{background:var(--paper);padding:1.5rem;transition:background .2s}
+.stat-tile:hover{background:var(--paper2)}
+.stat-big{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--teal);line-height:1;margin-bottom:.35rem}
+.stat-label{font-size:.8rem;color:var(--ink3);line-height:1.4}
+.stat-label strong{color:var(--ink2);font-weight:500}
+.hero-quote{background:var(--paper2);padding:1.5rem;border-left:3px solid var(--teal);font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--ink2);line-height:1.7;margin-top:1px}
+
+/* ─── SECTION BASE ─── */
+.section-wrap{max-width:1080px;margin:0 auto;padding:5rem 2.5rem}
+.s-eyebrow{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin-bottom:.5rem}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:.75rem}
+.s-divider{width:48px;height:3px;background:var(--teal);margin-bottom:2.5rem}
+.sep{background:var(--paper3);height:1px;max-width:1080px;margin:0 auto}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:2fr 1fr;gap:4rem;align-items:start}
+.about-text p{font-size:.95rem;color:var(--ink2);line-height:1.9;margin-bottom:1rem}
+.about-text p:last-child{margin-bottom:0}
+.about-text strong{color:var(--ink);font-weight:600}
+.about-sidebar{}
+.about-card{background:var(--paper2);border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem}
+.about-card-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.75rem}
+.about-card ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.about-card ul li{font-size:.82rem;color:var(--ink2);padding-left:1rem;position:relative}
+.about-card ul li::before{content:'→';position:absolute;left:0;color:var(--teal);font-size:.7rem;top:.1rem}
+.open-badge{background:var(--teal);color:#fff;padding:.8rem 1.25rem;font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:.6rem;letter-spacing:.02em}
+.open-dot{width:8px;height:8px;border-radius:50%;background:#7effd8;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ─── FEATURED PROJECT ─── */
+.featured-wrap{background:var(--paper);border:1px solid var(--border);overflow:hidden;box-shadow:var(--shadow)}
+.featured-header{background:var(--ink);color:#fff;padding:2.5rem 2.5rem 2rem;position:relative}
+.feat-tag{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.15em;background:var(--teal);color:#fff;padding:4px 10px;display:inline-block;margin-bottom:1.25rem}
+.feat-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:700;line-height:1.2;margin-bottom:.5rem}
+.feat-subtitle{font-size:.9rem;color:#ccc;line-height:1.6;max-width:600px}
+.feat-tech-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
+.feat-badge{font-family:'DM Mono',monospace;font-size:.58rem;padding:4px 10px;letter-spacing:.06em;border:1px solid rgba(255,255,255,.2);color:#ddd}
+.featured-body{padding:2.5rem}
+.feat-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-bottom:2.5rem}
+.feat-block{background:var(--paper2);border:1px solid var(--border);padding:1.5rem}
+.feat-block-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.feat-block-label::before{content:'';width:18px;height:1px;background:var(--teal)}
+.feat-block h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.feat-block p{font-size:.82rem;color:var(--ink2);line-height:1.7}
+.feat-insights{margin-bottom:2.5rem}
+.feat-insights-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.insight-item{display:flex;gap:1.25rem;align-items:flex-start;padding:.9rem 0;border-bottom:1px solid var(--paper3)}
+.insight-item:last-child{border-bottom:none}
+.insight-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--teal);opacity:.3;line-height:1;flex-shrink:0;width:36px}
+.insight-text h5{font-size:.88rem;font-weight:600;margin-bottom:.2rem;color:var(--ink)}
+.insight-text p{font-size:.82rem;color:var(--ink3);line-height:1.6}
+.feat-impact{background:var(--teal-light);border:1px solid #b2ddd7;padding:1.75rem;margin-bottom:2rem}
+.feat-impact-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem}
+.impact-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.impact-m{text-align:center}
+.impact-m-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--teal);line-height:1;margin-bottom:.25rem}
+.impact-m-label{font-size:.72rem;color:var(--ink3);line-height:1.4}
+.feat-resume{background:var(--paper2);border:1px solid var(--border);padding:1.75rem;margin-bottom:2rem;position:relative}
+.feat-resume::before{content:'RESUME BULLETS';position:absolute;top:-11px;left:1.5rem;font-family:'DM Mono',monospace;font-size:.55rem;background:var(--teal);color:#fff;padding:2px 10px;letter-spacing:.1em}
+.bullet-ul{list-style:none;display:flex;flex-direction:column;gap:.9rem}
+.bullet-ul li{padding-left:1.25rem;position:relative;font-size:.85rem;color:var(--ink2);line-height:1.7}
+.bullet-ul li::before{content:'▸';position:absolute;left:0;color:var(--teal);font-size:.75rem;top:.15rem}
+.bullet-ul li strong{color:var(--ink);font-weight:600}
+.feat-improve{border:1px solid var(--border);padding:1.75rem}
+.feat-improve-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:1.25rem;color:var(--ink)}
+.improve-row{display:flex;gap:1rem;margin-bottom:.75rem;align-items:flex-start}
+.improve-row:last-child{margin-bottom:0}
+.i-icon{width:28px;height:28px;background:var(--gold-light);border:1px solid #f0d5a6;color:var(--gold);font-family:'DM Mono',monospace;font-size:.7rem;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:2px}
+.i-text strong{font-size:.82rem;color:var(--ink);display:block;margin-bottom:.15rem}
+.i-text span{font-size:.78rem;color:var(--ink3);line-height:1.5}
+
+/* ─── OTHER PROJECTS ─── */
+.other-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem}
+.proj-card{background:var(--paper);border:1px solid var(--border);padding:1.5rem;transition:all .25s;position:relative;overflow:hidden}
+.proj-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px);border-color:var(--teal-mid)}
+.proj-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--teal);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.proj-card:hover::after{transform:scaleX(1)}
+.proj-category{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.6rem}
+.proj-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:.5rem;color:var(--ink);line-height:1.3}
+.proj-desc{font-size:.8rem;color:var(--ink3);line-height:1.65;margin-bottom:1rem}
+.proj-tools{display:flex;flex-wrap:wrap;gap:.3rem}
+.proj-tool{font-family:'DM Mono',monospace;font-size:.55rem;padding:3px 8px;background:var(--paper2);border:1px solid var(--border);color:var(--ink3);letter-spacing:.04em}
+.proj-link{font-size:.75rem;color:var(--teal);text-decoration:none;font-weight:500;margin-top:.75rem;display:inline-flex;align-items:center;gap:.3rem}
+.proj-link:hover{text-decoration:underline}
+
+/* ─── SKILLS ─── */
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.skill-group{background:var(--paper2);border:1px solid var(--border);padding:1.25rem}
+.skill-group-title{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.skill-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.skill-row:last-child{margin-bottom:0}
+.skill-name{font-size:.8rem;color:var(--ink2)}
+.skill-bar-bg{width:80px;height:3px;background:var(--paper3);border-radius:2px;overflow:hidden}
+.skill-bar-fill{height:100%;background:var(--teal);border-radius:2px;width:0;transition:width 1.2s ease}
+
+/* ─── EXPERIENCE ─── */
+.exp-timeline{position:relative;padding-left:2rem}
+.exp-timeline::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--border2)}
+.exp-item{position:relative;margin-bottom:2.5rem}
+.exp-item:last-child{margin-bottom:0}
+.exp-dot{position:absolute;left:-2rem;width:10px;height:10px;border-radius:50%;background:var(--teal);border:2px solid var(--paper);margin-top:4px;box-shadow:0 0 0 3px var(--teal-light)}
+.exp-date{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--teal);letter-spacing:.06em;margin-bottom:.3rem}
+.exp-role{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:.15rem}
+.exp-company{font-size:.82rem;color:var(--ink3);margin-bottom:.75rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.exp-bullets li{font-size:.82rem;color:var(--ink2);padding-left:1rem;position:relative;line-height:1.6}
+.exp-bullets li::before{content:'–';position:absolute;left:0;color:var(--teal)}
+
+/* ─── EDUCATION & CERTS ─── */
+.edu-certs-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.edu-card{background:var(--paper2);border:1px solid var(--border);padding:1.75rem}
+.edu-degree{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:.25rem}
+.edu-school{font-size:.85rem;color:var(--ink3);margin-bottom:.5rem}
+.edu-cgpa{font-family:'DM Mono',monospace;font-size:.72rem;background:var(--teal);color:#fff;padding:3px 10px;display:inline-block;letter-spacing:.04em}
+.cert-list{display:flex;flex-direction:column;gap:.75rem}
+.cert-item{background:var(--paper2);border:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:1rem;align-items:center;transition:border-color .2s}
+.cert-item:hover{border-color:var(--teal-mid)}
+.cert-icon{width:32px;height:32px;background:var(--teal-light);border:1px solid #b2ddd7;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.cert-info strong{font-size:.82rem;color:var(--ink);display:block;line-height:1.3}
+.cert-info span{font-size:.72rem;color:var(--ink3)}
+
+/* ─── CONTACT ─── */
+.contact-wrap{background:var(--ink);color:#fff;padding:5rem 2.5rem}
+.contact-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.contact-left .c-eyebrow{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.15em;color:var(--teal-mid);margin-bottom:.75rem}
+.contact-left h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:1rem}
+.contact-left p{font-size:.9rem;color:#aaa;line-height:1.8;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:.75rem}
+.c-link{display:flex;align-items:center;gap:1rem;padding:.9rem 1.25rem;border:1px solid rgba(255,255,255,.1);color:#ddd;text-decoration:none;transition:all .2s;font-size:.85rem}
+.c-link:hover{border-color:var(--teal-mid);color:#fff;background:rgba(0,125,110,.15)}
+.c-link-icon{width:32px;height:32px;background:rgba(0,125,110,.2);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.c-link span{font-size:.72rem;color:#666;display:block;margin-top:2px}
+.contact-right .availability{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:2rem}
+.avail-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;margin-bottom:1.25rem}
+.avail-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.avail-list li{font-size:.83rem;color:#bbb;padding-left:1.25rem;position:relative;line-height:1.5}
+.avail-list li::before{content:'✓';position:absolute;left:0;color:var(--teal-mid);font-size:.7rem}
+.avail-locations{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.loc-chip{font-family:'DM Mono',monospace;font-size:.6rem;padding:4px 10px;border:1px solid rgba(0,125,110,.4);color:var(--teal-mid);letter-spacing:.04em}
+
+/* ─── FOOTER ─── */
+footer{background:#080808;padding:1.5rem 2.5rem;text-align:center;font-family:'DM Mono',monospace;font-size:.62rem;color:#444;letter-spacing:.04em}
+footer a{color:#666;text-decoration:none}
+footer a:hover{color:var(--teal-mid)}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}
+.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}
+.reveal-d4{transition-delay:.32s}
+.reveal-d5{transition-delay:.4s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding:6rem 1.5rem 3rem;gap:2rem}
+  .hero-right{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .feat-grid-3,.impact-metrics{grid-template-columns:1fr}
+  .other-grid{grid-template-columns:1fr 1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .edu-certs-grid{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr;gap:3rem}
+  .nav-links{display:none}
+  .section-wrap{padding:3.5rem 1.5rem}
+  .featured-body{padding:1.5rem}
+  .featured-header{padding:1.75rem}
+}
+@media(max-width:600px){
+  .other-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Chinki <span>Choudhary</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#featured">Featured Project</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Open to Opportunities · Fresher</div>
+      <h1 class="hero-name">Chinki<br/>Choudhary</h1>
+      <p class="hero-title">Data Analyst &amp; Business Intelligence Engineer</p>
+      <p class="hero-desc">B.Tech graduate in AI &amp; Machine Learning with hands-on experience turning raw data into strategic business decisions. Proficient in Power BI, Python, SQL, and Excel — with a strong eye for storytelling through data.</p>
+      <div class="hero-chips">
+        <span class="chip chip-teal">Power BI</span>
+        <span class="chip chip-teal">SQL · MySQL</span>
+        <span class="chip chip-teal">Python · Pandas</span>
+        <span class="chip chip-gold">Excel · Pivot Tables</span>
+        <span class="chip chip-gold">DAX · Data Modelling</span>
+        <span class="chip chip-ink">EDA · ARIMA</span>
+        <span class="chip chip-ink">Tableau</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#featured" class="btn-fill">View Featured Project</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-tile">
+        <div class="stat-big">8.5</div>
+        <div class="stat-label"><strong>CGPA</strong> · B.Tech AI &amp; ML<br/>SIET Puttur, Andhra Pradesh</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-big">6+</div>
+        <div class="stat-label"><strong>Data &amp; BI Projects</strong><br/>End-to-end, from raw data to dashboard</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-big">2</div>
+        <div class="stat-label"><strong>Industry Internships</strong><br/>Data Analyst · Slash Mark<br/>AI Intern · Yhills EduTech</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-big">3</div>
+        <div class="stat-label"><strong>Industry Certifications</strong><br/>Deloitte · TATA Forage · TCS NQT</div>
+      </div>
+      <div class="hero-quote">"Data is only as powerful as the story it tells. I build dashboards that make decisions obvious."</div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="s-eyebrow">About Me</div>
+    <h2 class="s-title">Turning Raw Data Into<br/>Clear Business Decisions</h2>
+    <div class="s-divider"></div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a <strong>B.Tech graduate in Artificial Intelligence &amp; Machine Learning</strong> from SIET Puttur (CGPA: 8.5), actively targeting fresher roles as a <strong>Data Analyst</strong> or <strong>Business Intelligence Analyst</strong>. I don't just build reports — I build tools that help business stakeholders ask better questions and make faster decisions.</p>
+        <p>My analytical work spans the full pipeline: data extraction and cleaning in SQL and Python, exploratory analysis with Pandas, predictive modelling with ARIMA, and final delivery through interactive Power BI and Tableau dashboards. I've completed industry internships at <strong>Slash Mark</strong> (Data Analyst) and <strong>Yhills EduTech</strong>, and hold certifications from <strong>Deloitte, TATA Forage,</strong> and <strong>TCS NQT</strong>.</p>
+        <p>Beyond the technical stack, I bring a structured problem-solving mindset — I start with the business question, not the data. Every project in this portfolio began by asking: <em>what decision does this need to support?</em></p>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="open-badge">
+          <div class="open-dot"></div>
+          Available · Actively Interviewing
+        </div>
+        <div class="about-card" style="margin-top:1px">
+          <div class="about-card-label">Target Roles</div>
+          <ul>
+            <li>Data Analyst</li>
+            <li>Business Intelligence Analyst</li>
+            <li>Business Analyst</li>
+            <li>Junior BI Developer</li>
+          </ul>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">Preferred Locations</div>
+          <ul>
+            <li>Bangalore</li>
+            <li>Hyderabad</li>
+            <li>Chennai</li>
+            <li>Remote-friendly roles across India</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- FEATURED PROJECT -->
+<section id="featured">
+  <div class="section-wrap">
+    <div class="s-eyebrow">Featured Project — Deep Dive</div>
+    <h2 class="s-title">The Project That Shows<br/>How I Think</h2>
+    <div class="s-divider"></div>
+
+    <div class="featured-wrap reveal">
+      <div class="featured-header">
+        <div class="feat-tag">Power BI · E-Commerce · Business Intelligence</div>
+        <h3 class="feat-title">E-Commerce Revenue Intelligence Dashboard</h3>
+        <p class="feat-subtitle">A multi-page Power BI dashboard that transformed 12 months of raw sales transaction data into an executive-ready intelligence system — enabling category managers to identify underperforming segments and optimise promotional spend in real time.</p>
+        <div class="feat-tech-row">
+          <span class="feat-badge">Power BI Desktop</span>
+          <span class="feat-badge">DAX</span>
+          <span class="feat-badge">Power Query</span>
+          <span class="feat-badge">Excel</span>
+          <span class="feat-badge">Data Modelling</span>
+          <span class="feat-badge">KPI Design</span>
+        </div>
+      </div>
+
+      <div class="featured-body">
+
+        <!-- 3-col blocks: Problem / Approach / Solution -->
+        <div class="feat-grid-3">
+          <div class="feat-block">
+            <div class="feat-block-label">Problem</div>
+            <h4>Why this project exists</h4>
+            <p>E-commerce businesses generate thousands of daily transactions, yet most teams still make pricing and inventory decisions based on intuition or month-old spreadsheet exports. There was no live view of which product categories were growing, which regions were underperforming, or whether discount campaigns were actually improving margins.</p>
+          </div>
+          <div class="feat-block">
+            <div class="feat-block-label">Approach</div>
+            <h4>How I built it</h4>
+            <p>Imported raw transaction data into Power Query for cleaning — handled nulls, standardised date formats, removed duplicate order IDs. Designed a star schema with a central fact table and date/product/region dimensions. Built DAX measures for YoY growth, profit margin %, and category contribution to total revenue. Published as a multi-page interactive dashboard.</p>
+          </div>
+          <div class="feat-block">
+            <div class="feat-block-label">Outcome</div>
+            <h4>What it unlocked</h4>
+            <p>Stakeholders can now drill from company-level revenue to individual SKU performance in three clicks. The dashboard identified that a single product sub-category contributed 34% of revenue but had the lowest profit margin — a finding invisible in the original spreadsheets that directly informed a pricing review.</p>
+          </div>
+        </div>
+
+        <!-- Key Insights -->
+        <div class="feat-insights">
+          <div class="feat-insights-title">Key Business Insights Surfaced</div>
+          <div class="insight-item">
+            <div class="insight-num">1</div>
+            <div class="insight-text">
+              <h5>The 80/20 revenue concentration risk</h5>
+              <p>Analysis revealed that the top 3 product categories accounted for ~78% of total revenue — signalling dangerous over-reliance on a narrow catalogue. A diversification strategy recommendation was the direct output of this insight.</p>
+            </div>
+          </div>
+          <div class="insight-item">
+            <div class="insight-num">2</div>
+            <div class="insight-text">
+              <h5>Seasonal demand patterns were invisible without monthly trend views</h5>
+              <p>Month-over-month trend charts exposed Q4 spikes and Q1 slumps that the business was not budgeting for. Inventory planning now has a data-backed baseline for restocking cycles.</p>
+            </div>
+          </div>
+          <div class="insight-item">
+            <div class="insight-num">3</div>
+            <div class="insight-text">
+              <h5>High-volume categories ≠ high-margin categories</h5>
+              <p>Overlaying revenue and profit margin per category revealed that the two highest-volume categories operated at below-average margins — a cross-sell and pricing opportunity that was not being acted on.</p>
+            </div>
+          </div>
+          <div class="insight-item">
+            <div class="insight-num">4</div>
+            <div class="insight-text">
+              <h5>Regional performance was never compared — until now</h5>
+              <p>Geographic breakdown exposed a significant performance gap between regions that appeared similar in aggregate reports — enabling targeted promotional budget reallocation.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact metrics -->
+        <div class="feat-impact">
+          <div class="feat-impact-label">Simulated Business Impact</div>
+          <div class="impact-metrics">
+            <div class="impact-m">
+              <div class="impact-m-num">~40%</div>
+              <div class="impact-m-label">Reduction in time spent pulling weekly sales reports manually</div>
+            </div>
+            <div class="impact-m">
+              <div class="impact-m-num">34%</div>
+              <div class="impact-m-label">High-revenue / low-margin SKU identified — immediately actionable pricing insight</div>
+            </div>
+            <div class="impact-m">
+              <div class="impact-m-num">3 clicks</div>
+              <div class="impact-m-label">From company-level revenue to individual product performance — zero SQL needed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resume bullets -->
+        <div class="feat-resume">
+          <ul class="bullet-ul">
+            <li>Designed and deployed a <strong>multi-page Power BI e-commerce dashboard</strong> processing 12 months of sales transactions, surfacing category-level revenue concentration and profit margin gaps invisible in prior Excel reports</li>
+            <li>Engineered a <strong>star-schema data model in Power Query</strong> with date, product, and region dimensions — reducing report refresh time and enabling drill-through analysis from company to SKU level in 3 clicks</li>
+            <li>Built <strong>15+ DAX measures</strong> including YoY revenue growth, category margin %, and regional contribution — enabling executive stakeholders to self-serve on KPIs without analyst intervention</li>
+            <li>Identified a high-volume / low-margin product category contributing 34% of revenue at below-average profitability — a <strong>pricing and cross-sell insight</strong> directly actionable by category management</li>
+            <li>Delivered <strong>month-over-month trend analysis</strong> revealing predictable Q4 demand spikes, providing a data-backed baseline for inventory restocking cycles and promotional planning</li>
+          </ul>
+        </div>
+
+        <!-- Suggestions to improve -->
+        <div class="feat-improve">
+          <div class="feat-improve-title">What Would Make This Project 10× Stronger</div>
+          <div class="improve-row">
+            <div class="i-icon">01</div>
+            <div class="i-text">
+              <strong>Connect to a live data source (Google Sheets or SQL Server)</strong>
+              <span>Recruiters are far more impressed by a dashboard that refreshes automatically than a static PBIX file. A live data connection demonstrates production-readiness.</span>
+            </div>
+          </div>
+          <div class="improve-row">
+            <div class="i-icon">02</div>
+            <div class="i-text">
+              <strong>Add a forecasting layer with ARIMA or Power BI Forecast</strong>
+              <span>A 90-day revenue forecast overlaid on the actuals would transform this from a reporting tool into a planning tool — a much higher-value output for any business.</span>
+            </div>
+          </div>
+          <div class="improve-row">
+            <div class="i-icon">03</div>
+            <div class="i-text">
+              <strong>Add a written Executive Summary slide</strong>
+              <span>Recruiters want to see that you can communicate findings, not just build charts. A 1-page summary of your top 3 business insights alongside the dashboard signals analyst maturity.</span>
+            </div>
+          </div>
+          <div class="improve-row">
+            <div class="i-icon">04</div>
+            <div class="i-text">
+              <strong>Publish to Power BI Service and share a live URL</strong>
+              <span>A recruiter who can actually interact with your dashboard during a screening call is 2× more likely to shortlist you. Free Power BI Service accounts support public sharing.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- OTHER PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="s-eyebrow">More Projects</div>
+    <h2 class="s-title">Other Work Worth<br/>Looking At</h2>
+    <div class="s-divider"></div>
+    <div class="other-grid">
+
+      <div class="proj-card reveal reveal-d1">
+        <div class="proj-category">Forecasting · Python</div>
+        <div class="proj-name">Sales Revenue Forecasting Model</div>
+        <div class="proj-desc">Built an ARIMA time-series forecasting model on Kaggle's Superstore dataset to predict monthly sales 90 days forward. Evaluated against MAE and RMSE benchmarks to validate accuracy. Gives inventory and finance teams a data-backed demand signal to plan against.</div>
+        <div class="proj-tools">
+          <span class="proj-tool">Python</span><span class="proj-tool">ARIMA</span><span class="proj-tool">Pandas</span><span class="proj-tool">Statsmodels</span><span class="proj-tool">Google Colab</span>
+        </div>
+        <a href="https://github.com/Chinkichoudhary/sales-forecasting-model" target="_blank" class="proj-link">View on GitHub ↗</a>
+      </div>
+
+      <div class="proj-card reveal reveal-d2">
+        <div class="proj-category">Automation · Reporting</div>
+        <div class="proj-name">MIS Automated Report Generator</div>
+        <div class="proj-desc">Python script that ingests raw Excel transaction data and auto-generates a formatted Management Information System report — complete with summary tables, KPI highlights, and conditional formatting. Eliminates 2–3 hours of manual weekly report preparation.</div>
+        <div class="proj-tools">
+          <span class="proj-tool">Python</span><span class="proj-tool">OpenPyXL</span><span class="proj-tool">Pandas</span><span class="proj-tool">Excel</span>
+        </div>
+        <a href="https://github.com/Chinkichoudhary/mis-automated-report" target="_blank" class="proj-link">View on GitHub ↗</a>
+      </div>
+
+      <div class="proj-card reveal reveal-d3">
+        <div class="proj-category">SQL · Business Analytics</div>
+        <div class="proj-name">Pizza Sales SQL Business Insights</div>
+        <div class="proj-desc">End-to-end SQL analysis on a pizza restaurant's transaction database. Identified top-selling SKUs, peak order hours, and revenue-per-category breakdowns using JOINs, CTEs, and window functions. Findings mapped to actionable menu and staffing recommendations.</div>
+        <div class="proj-tools">
+          <span class="proj-tool">MySQL</span><span class="proj-tool">CTEs</span><span class="proj-tool">Window Functions</span><span class="proj-tool">Tableau</span>
+        </div>
+        <a href="https://github.com/Chinkichoudhary/pizza_sales_SQL" target="_blank" class="proj-link">View on GitHub ↗</a>
+      </div>
+
+      <div class="proj-card reveal reveal-d1">
+        <div class="proj-category">Excel · Dashboard</div>
+        <div class="proj-name">Coca-Cola Sales Performance Dashboard</div>
+        <div class="proj-desc">Interactive Excel dashboard for a FMCG sales dataset — pivot tables, slicers, and dynamic charts tracking regional sales performance, volume trends, and distributor contribution. Demonstrates BI delivery in Excel for teams without Power BI licences.</div>
+        <div class="proj-tools">
+          <span class="proj-tool">Excel</span><span class="proj-tool">Pivot Tables</span><span class="proj-tool">Slicers</span><span class="proj-tool">Charts</span>
+        </div>
+        <a href="https://github.com/Chinkichoudhary/coco-cola-dashboard-excel-" target="_blank" class="proj-link">View on GitHub ↗</a>
+      </div>
+
+      <div class="proj-card reveal reveal-d2">
+        <div class="proj-category">HR Analytics · Power BI</div>
+        <div class="proj-name">HR Analytics Attrition Dashboard</div>
+        <div class="proj-desc">Power BI dashboard analysing employee attrition patterns across department, tenure, salary band, and satisfaction score. Surfaces the drivers of voluntary turnover — enabling HR teams to design targeted retention interventions rather than reactive responses.</div>
+        <div class="proj-tools">
+          <span class="proj-tool">Power BI</span><span class="proj-tool">DAX</span><span class="proj-tool">Power Query</span><span class="proj-tool">HR Data</span>
+        </div>
+        <a href="https://github.com/Chinkichoudhary/HR-Analytics-Dashboard" target="_blank" class="proj-link">View on GitHub ↗</a>
+      </div>
+
+      <div class="proj-card reveal reveal-d3">
+        <div class="proj-category">Excel · Financial Analytics</div>
+        <div class="proj-name">Sales Dashboard — Excel BI</div>
+        <div class="proj-desc">Comprehensive Excel-based sales intelligence dashboard with advanced formulas, dynamic named ranges, and automated chart updates. Designed for SMB teams needing BI capability without enterprise tooling — fully reusable template structure.</div>
+        <div class="proj-tools">
+          <span class="proj-tool">Excel</span><span class="proj-tool">Advanced Formulas</span><span class="proj-tool">Dynamic Charts</span>
+        </div>
+        <a href="https://github.com/Chinkichoudhary/sales-dashboard-excel" target="_blank" class="proj-link">View on GitHub ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="s-eyebrow">Technical Skills</div>
+    <h2 class="s-title">The Analyst Toolkit</h2>
+    <div class="s-divider"></div>
+    <div class="skills-grid">
+      <div class="skill-group reveal reveal-d1">
+        <div class="skill-group-title">BI &amp; Visualisation</div>
+        <div class="skill-row"><span class="skill-name">Power BI</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="88"></div></div></div>
+        <div class="skill-row"><span class="skill-name">DAX</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="80"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Tableau</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="72"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Excel Dashboards</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="90"></div></div></div>
+      </div>
+      <div class="skill-group reveal reveal-d2">
+        <div class="skill-group-title">Data &amp; SQL</div>
+        <div class="skill-row"><span class="skill-name">MySQL</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="82"></div></div></div>
+        <div class="skill-row"><span class="skill-name">SQL CTEs &amp; Window Fns</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="78"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Power Query</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="80"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Data Modelling</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="75"></div></div></div>
+      </div>
+      <div class="skill-group reveal reveal-d3">
+        <div class="skill-group-title">Python Analytics</div>
+        <div class="skill-row"><span class="skill-name">Pandas</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="82"></div></div></div>
+        <div class="skill-row"><span class="skill-name">EDA &amp; Visualisation</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="78"></div></div></div>
+        <div class="skill-row"><span class="skill-name">ARIMA Forecasting</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="70"></div></div></div>
+        <div class="skill-row"><span class="skill-name">OpenPyXL / Automation</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="74"></div></div></div>
+      </div>
+      <div class="skill-group reveal reveal-d4">
+        <div class="skill-group-title">Business &amp; Analytical</div>
+        <div class="skill-row"><span class="skill-name">Business Metrics &amp; KPIs</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="84"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Requirement Analysis</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="76"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Stakeholder Reporting</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="80"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Data Storytelling</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="82"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="s-eyebrow">Experience</div>
+    <h2 class="s-title">Where I've Applied<br/>These Skills</h2>
+    <div class="s-divider"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start">
+      <div class="exp-timeline reveal">
+        <div class="exp-item">
+          <div class="exp-dot"></div>
+          <div class="exp-date">2024 — Internship</div>
+          <div class="exp-role">Data Analyst Intern</div>
+          <div class="exp-company">Slash Mark</div>
+          <ul class="exp-bullets">
+            <li>Cleaned and transformed multi-source datasets using Python and Pandas for downstream reporting</li>
+            <li>Built Excel dashboards tracking operational KPIs for internal stakeholder reviews</li>
+            <li>Conducted EDA to identify data quality issues and surface initial business insights</li>
+            <li>Delivered findings as structured reports — practised communicating numbers to non-technical leads</li>
+          </ul>
+        </div>
+        <div class="exp-item">
+          <div class="exp-dot"></div>
+          <div class="exp-date">2024 — Internship</div>
+          <div class="exp-role">AI Intern</div>
+          <div class="exp-company">Yhills EduTech</div>
+          <ul class="exp-bullets">
+            <li>Supported data pipeline work for an EdTech platform's analytics reporting</li>
+            <li>Worked with structured datasets to extract learner performance metrics</li>
+            <li>Gained experience in translating academic datasets into business-readable summaries</li>
+          </ul>
+        </div>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="edu-certs-grid" style="grid-template-columns:1fr;gap:1rem">
+          <div class="edu-card">
+            <div class="edu-degree">B.Tech — Artificial Intelligence &amp; Machine Learning</div>
+            <div class="edu-school">Srinivasa Institute of Engineering &amp; Technology (SIET), Puttur, Andhra Pradesh</div>
+            <div class="edu-cgpa">CGPA: 8.5 / 10</div>
+          </div>
+          <div class="cert-list">
+            <div class="cert-item">
+              <div class="cert-icon">🏅</div>
+              <div class="cert-info">
+                <strong>Deloitte — Data Analytics Virtual Experience</strong>
+                <span>Forage · Data Analysis · Business Insights</span>
+              </div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon">🏅</div>
+              <div class="cert-info">
+                <strong>TATA Group — Data Visualisation Virtual Experience</strong>
+                <span>Forage · Stakeholder Communication · Power BI concepts</span>
+              </div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon">🏅</div>
+              <div class="cert-info">
+                <strong>TCS National Qualifier Test (NQT)</strong>
+                <span>Quantitative Aptitude · Analytical Reasoning</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="contact-wrap">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <div class="c-eyebrow">Let's Work Together</div>
+        <h2>Ready to Turn<br/>Your Data Into<br/>Decisions?</h2>
+        <p>I'm actively interviewing for Data Analyst and BI Analyst roles. If you're looking for a candidate who asks the right business questions before touching the data — let's talk.</p>
+        <div class="contact-links">
+          <a href="mailto:chinki@email.com" class="c-link">
+            <div class="c-link-icon">✉</div>
+            <div><div>Email Me</div><span>chinki@email.com</span></div>
+          </a>
+          <a href="https://github.com/Chinkichoudhary" target="_blank" class="c-link">
+            <div class="c-link-icon">⌥</div>
+            <div><div>GitHub Portfolio</div><span>github.com/Chinkichoudhary</span></div>
+          </a>
+          <a href="https://chinkichoudhary.github.io/portfolio/" target="_blank" class="c-link">
+            <div class="c-link-icon">◈</div>
+            <div><div>Full Portfolio Site</div><span>chinkichoudhary.github.io/portfolio</span></div>
+          </a>
+          <a href="https://www.linkedin.com/in/chinkichoudhary" target="_blank" class="c-link">
+            <div class="c-link-icon">in</div>
+            <div><div>LinkedIn</div><span>linkedin.com/in/chinkichoudhary</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="availability">
+          <div class="avail-title">What I Bring to Day One</div>
+          <ul class="avail-list">
+            <li>Power BI dashboards built end-to-end — not just cosmetic charts</li>
+            <li>SQL proficiency: JOINs, CTEs, window functions, performance tuning</li>
+            <li>Python pipeline experience: cleaning, EDA, and automated reporting</li>
+            <li>A business-first approach — I start with the question, not the tool</li>
+            <li>Strong written and visual communication of findings to non-technical stakeholders</li>
+            <li>Immediate joiner — no notice period</li>
+          </ul>
+          <div style="margin-top:1.25rem;font-family:'DM Mono',monospace;font-size:.6rem;color:#555;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem">Open to locations</div>
+          <div class="avail-locations">
+            <span class="loc-chip">Bangalore</span>
+            <span class="loc-chip">Hyderabad</span>
+            <span class="loc-chip">Chennai</span>
+            <span class="loc-chip">Remote</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Chinki Choudhary · Data Analyst &amp; BI Engineer · 2025 &nbsp;|&nbsp; <a href="https://github.com/Chinkichoudhary" target="_blank">GitHub</a> &nbsp;·&nbsp; <a href="https://chinkichoudhary.github.io/portfolio/" target="_blank">Portfolio</a></p>
+</footer>
+
+<script>
+// Scroll reveal
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// Skill bar animation
+const sro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-bar-fill').forEach(b=>{
+        b.style.width=b.dataset.w+'%';
+      });
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.skill-group').forEach(el=>sro.observe(el));
+
+// Nav active on scroll
+const sections = document.querySelectorAll('section[id], div[id]');
+const links = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{
+    if(window.scrollY>=s.offsetTop-100)cur=s.id;
+  });
+  links.forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+});
+</script>
+</body>
+</html>
